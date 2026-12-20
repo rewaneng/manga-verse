@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover manga, explore popular titles, and organize your personal reading list.">
+  <title>Manga Verse — Discover Your Next Manga</title>
+  <link rel="preconnect" href="https://kitsu.io">
+  <link rel="preconnect" href="https://media.kitsu.io">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Manga Verse home"><span class="brand-mark">M</span><span>MANGA <span class="brand-accent">VERSE</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#explore">Explore</a>
+      <a class="nav-link" href="#library">My Library</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+      <a class="library-shortcut" href="#library"><span aria-hidden="true">♡</span><span class="shortcut-label">My List</span><span class="count-bubble" id="savedCount">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT OBSESSION STARTS HERE</p>
+        <p class="hero-wordmark">DEATH NOTE</p>
+        <h1 id="heroTitle">A world where<br><span>every name matters.</span></h1>
+        <div class="hero-meta"><span>2003</span><i></i><span>Psychological</span><i></i><span>Mystery</span><i></i><span>Supernatural</span></div>
+        <p class="hero-description">A brilliant student discovers a mysterious notebook that can change the fate of anyone whose name is written inside. How far would you go to create a new world?</p>
+        <div class="hero-buttons">
+          <a class="button button-light" href="#explore"><span>⌕</span> Explore Manga</a>
+          <button class="button button-outline" id="heroSave" type="button"><span>＋</span> Add to My List</button>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div><span class="hero-kicker">FEATURED TITLE</span><strong>Death Note</strong></div>
+        <span class="hero-rating">★ <b>9.0</b> <small>EDITOR'S PICK</small></span>
+      </div>
+      <a class="scroll-cue" href="#trending" aria-label="Scroll to trending manga">↓</a>
+    </section>
+
+    <section class="content-section trending-section" id="trending">
+      <div class="section-heading">
+        <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>More for you<span class="heading-period">.</span></h2></div>
+        <a class="text-link" href="#explore">Discover all <span>→</span></a>
+      </div>
+      <div class="shelf" id="trendingShelf" aria-live="polite">
+        <div class="shelf-loading"><span class="spinner"></span> Loading popular manga...</div>
+      </div>
+    </section>
+
+    <section class="content-section explore-section" id="explore">
+      <div class="section-heading explore-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT STORY</p><h2>Explore manga<span class="heading-period">.</span></h2><p class="section-subtitle">Search thousands of titles and find a story worth getting lost in.</p></div>
+      </div>
+      <form class="search-panel" id="searchForm" novalidate>
+        <label class="sr-only" for="searchInput">Search manga by title</label>
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="searchInput" name="search" type="search" placeholder="Search manga titles..." minlength="2" autocomplete="off" required>
+        <button class="button button-red" type="submit">Search <span>→</span></button>
+      </form>
+      <p class="form-message" id="formMessage" role="status"></p>
+      <div class="filter-row">
+        <div class="filter-label">QUICK PICKS</div>
+        <div class="filter-chips" id="quickFilters">
+          <button class="chip active" type="button" data-query="popular">Popular</button>
+          <button class="chip" type="button" data-query="action">Action</button>
+          <button class="chip" type="button" data-query="romance">Romance</button>
+          <button class="chip" type="button" data-query="fantasy">Fantasy</button>
+          <button class="chip" type="button" data-query="horror">Horror</button>
+          <button class="chip" type="button" data-query="comedy">Comedy</button>
+        </div>
+      </div>
+      <div class="results-caption"><span id="resultsTitle">Popular manga</span><span id="resultsCount"></span></div>
+      <div class="manga-grid" id="mangaGrid" aria-live="polite">
+        <div class="grid-loading"><span class="spinner"></span><p>Finding great stories...</p></div>
+      </div>
+      <button class="button button-more" id="loadMore" type="button" hidden>Load more manga <span>＋</span></button>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="content-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h2>My library<span class="heading-period">.</span></h2><p class="section-subtitle">Keep track of the stories you love.</p></div>
+          <span class="library-total" id="libraryTotal">0 TITLES SAVED</span>
+        </div>
+        <div class="library-tabs" role="group" aria-label="Filter reading list">
+          <button class="library-tab active" data-status="All" type="button">All <span id="allCount">0</span></button>
+          <button class="library-tab" data-status="Want to Read" type="button">Want to read <span id="wantCount">0</span></button>
+          <button class="library-tab" data-status="Reading" type="button">Reading <span id="readingCount">0</span></button>
+          <button class="library-tab" data-status="Completed" type="button">Completed <span id="completedCount">0</span></button>
+        </div>
+        <div class="table-wrap">
+          <table class="library-table">
+            <thead><tr><th scope="col">MANGA</th><th scope="col">STATUS</th><th scope="col">SAVED</th><th scope="col">ACTION</th></tr></thead>
+            <tbody id="libraryBody"><tr><td class="empty-library" colspan="4">Your library is waiting for its first story. Add a manga to get started!</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">M</span><span>MANGA <span class="brand-accent">VERSE</span></span></a>
+    <p>Discover stories. Build your universe.</p>
+    <p class="footer-note">Manga information provided by Kitsu API. MangaVerse is a student project and is not affiliated with the publishers.</p>
+    <a href="#home" class="back-top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="details-dialog" id="detailsDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close details">×</button>
+    <div class="details-layout">
+      <img id="dialogImage" src="" alt="" class="dialog-cover">
+      <div class="details-copy">
+        <p class="eyebrow">MANGA DETAILS</p>
+        <h2 id="dialogTitle"></h2>
+        <div class="dialog-meta" id="dialogMeta"></div>
+        <p id="dialogSynopsis"></p>
+        <div class="details-actions">
+          <label class="sr-only" for="dialogStatus">Reading status</label>
+          <select id="dialogStatus"><option>Want to Read</option><option>Reading</option><option>Completed</option></select>
+          <button class="button button-red" id="dialogSave" type="button">＋ Add to My List</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
